@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Replace One Colour</name>
+    <id>com.hermes.swatch_kit.replace_colour</id>
+    <param name="from_color" type="color" appearance="colorbutton" gui-text="Replace this colour">#000000</param>
+    <param name="to_color" type="color" appearance="colorbutton" gui-text="With this colour">#ff0000</param>
+    <param name="ignore_opacity" type="bool" gui-text="Match the colour regardless of opacity">true</param>
+    <param name="include_gradients" type="bool" gui-text="Also replace gradient stops">true</param>
+    <label appearance="header">Document-wide</label>
+    <label>Every fill, stroke and gradient stop in the document is checked. This is the same idea as Inkscape's own Replace Colour extension, but it does not need a selection.</label>
+    <effect needs-live-preview="false">
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Crate"/>
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">swatch_replace_colour.py</command>
+    </script>
+</inkscape-extension>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Swatch Kit</name>
+    <id>com.hermes.swatch_kit</id>
+    <param name="tab" type="notebook">
+        <page name="swatches_page" gui-text="Swatches">
+            <label appearance="header">Save or load a palette</label>
+            <param name="swatch_action" type="optiongroup" appearance="combo" gui-text="Action">
+                <option value="save_selection">Save the selection as a palette</option>
+                <option value="save_document">Save the whole document as a palette</option>
+                <option value="load">Load a palette onto the selection</option>
+            </param>
+            <param name="save_name" type="string" gui-text="Palette name (for saving)">My palette</param>
+            <param name="include_strokes" type="bool" gui-text="Include stroke colours">true</param>
+            <param name="replace_existing" type="bool" gui-text="Replace an existing palette of the same name">false</param>
+            <param name="load_palette" type="string" gui-text="Palette to load (name or .gpl file; blank uses the last one)"></param>
+            <param name="load_method" type="optiongroup" appearance="combo" gui-text="When loading, apply">
+                <option value="sequential">Sequentially (one colour per object)</option>
+                <option value="lightness">By lightness (dark to light)</option>
+            </param>
+            <param name="load_target" type="optiongroup" appearance="combo" gui-text="When loading, colour the">
+                <option value="fill">Fill</option>
+                <option value="stroke">Stroke</option>
+            </param>
+            <param name="linked_swatches" type="bool" gui-text="Create linked document swatches when loading">true</param>
+            <label appearance="header">Where palettes go</label>
+            <label>Saved palettes are GIMP .gpl files in your Inkscape palettes folder. Restart Inkscape to see a new one in the swatch bar; the Swatches dialog can load the file immediately.</label>
+        </page>
+        <page name="generate_page" gui-text="Generate">
+            <label appearance="header">Harmony, family and style</label>
+            <param name="harmony" type="optiongroup" appearance="combo" gui-text="Harmony">
+                <option value="random">Random</option>
+                <option value="analogous">Analogous</option>
+                <option value="complementary">Complementary</option>
+                <option value="split complementary">Split complementary</option>
+                <option value="triadic">Triadic</option>
+                <option value="tetradic">Tetradic</option>
+                <option value="monochromatic">Monochromatic</option>
+                <option value="warm and cool">Warm and cool</option>
+            </param>
+            <param name="family" type="optiongroup" appearance="combo" gui-text="Colour family">
+                <option value="any">Any</option>
+                <option value="red">Red</option>
+                <option value="orange">Orange</option>
+                <option value="yellow">Yellow</option>
+                <option value="green">Green</option>
+                <option value="teal">Teal</option>
+                <option value="blue">Blue</option>
+                <option value="purple">Purple</option>
+                <option value="pink">Pink</option>
+                <option value="warm">Warm</option>
+                <option value="cool">Cool</option>
+                <option value="brown">Brown</option>
+                <option value="earth">Earth</option>
+                <option value="neutral">Neutral</option>
+            </param>
+            <param name="style" type="optiongroup" appearance="combo" gui-text="Style">
+                <option value="any">Any</option>
+                <option value="vivid">Vivid</option>
+                <option value="pastel">Pastel</option>
+                <option value="muted">Muted</option>
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="neon">Neon</option>
+                <option value="jewel">Jewel</option>
+            </param>
+            <param name="seed" type="int" min="0" max="2147483647" gui-text="Seed">0</param>
+            <param name="random_seed" type="bool" gui-text="Use a new random seed each time">false</param>
+            <param name="count" type="int" min="3" max="10" gui-text="Number of colours">5</param>
+            <label appearance="header">Locks</label>
+            <param name="locked_colours" type="string" gui-text="Locked colours (hex, comma-separated; blank = none)"></param>
+            <param name="locked_positions" type="string" gui-text="Locked slots (e.g. 1,3; blank = from slot 1)"></param>
+            <param name="custom_hex" type="string" gui-text="Add this hex as a locked colour"></param>
+            <param name="generate_action" type="optiongroup" appearance="combo" gui-text="Do this with the set">
+                <option value="apply">Apply it to the selection</option>
+                <option value="draw">Draw a swatch strip on the canvas</option>
+                <option value="save">Save it as a palette</option>
+            </param>
+            <param name="generate_method" type="optiongroup" appearance="combo" gui-text="When applying, use">
+                <option value="sequential">Sequentially (one colour per object)</option>
+                <option value="lightness">By lightness (dark to light)</option>
+            </param>
+            <param name="generate_target" type="optiongroup" appearance="combo" gui-text="When applying, colour the">
+                <option value="fill">Fill</option>
+                <option value="stroke">Stroke</option>
+            </param>
+            <param name="generate_linked" type="bool" gui-text="Create linked document swatches">false</param>
+            <param name="generate_name" type="string" gui-text="Palette name (for saving)">Generated palette</param>
+            <param name="replace_generated" type="bool" gui-text="Replace an existing palette of the same name">false</param>
+            <label appearance="header">Locks</label>
+            <label>A locked colour keeps its exact slot and supplies the harmony's base hue; the other slots are generated around it. A custom hex fills the first unlocked slot. Locked colours override the family's hue but still use its saturation and lightness.</label>
+            <label appearance="header">Same seed, same palette</label>
+            <label>Change the seed, or tick "Use a new random seed each time", to get a new set. A standard dialog cannot show live swatches; choose "Draw a swatch strip" to see the set on the canvas.</label>
+        </page>
+        <page name="recent_page" gui-text="Recent">
+            <label appearance="header">Recently used colours</label>
+            <param name="recent_source" type="optiongroup" appearance="combo" gui-text="Show">
+                <option value="own">Colours Swatch Kit applied or saved</option>
+                <option value="document">Colours in this document</option>
+            </param>
+            <param name="recent_which" type="string" gui-text="Which ones (all, or numbers like 1,3,5)">all</param>
+            <param name="recent_action" type="optiongroup" appearance="combo" gui-text="Do this">
+                <option value="pull">Pull into an existing palette</option>
+                <option value="apply">Apply to the selection</option>
+                <option value="draw">Draw a swatch strip on the canvas</option>
+                <option value="save">Save as a new palette</option>
+            </param>
+            <param name="recent_palette" type="string" gui-text="Palette to pull into (name or .gpl file; blank uses the last one)"></param>
+            <param name="recent_harmonise" type="bool" gui-text="Harmonise before pulling">false</param>
+            <param name="recent_harmony" type="optiongroup" appearance="combo" gui-text="Harmony for harmonising">
+                <option value="analogous">Analogous</option>
+                <option value="complementary">Complementary</option>
+                <option value="split complementary">Split complementary</option>
+                <option value="triadic">Triadic</option>
+                <option value="tetradic">Tetradic</option>
+                <option value="monochromatic">Monochromatic</option>
+                <option value="warm and cool">Warm and cool</option>
+            </param>
+            <param name="recent_method" type="optiongroup" appearance="combo" gui-text="When applying, use">
+                <option value="sequential">Sequentially (one colour per object)</option>
+                <option value="lightness">By lightness (dark to light)</option>
+            </param>
+            <param name="recent_target" type="optiongroup" appearance="combo" gui-text="When applying, colour the">
+                <option value="fill">Fill</option>
+                <option value="stroke">Stroke</option>
+            </param>
+            <param name="recent_linked" type="bool" gui-text="Create linked document swatches">false</param>
+            <param name="recent_name" type="string" gui-text="Palette name (for saving)">Recent colours</param>
+            <param name="replace_recent" type="bool" gui-text="Replace an existing palette of the same name">false</param>
+            <label appearance="header">Honest labelling</label>
+            <label>Inkscape 1.4 does not record recently used colours. "Colours Swatch Kit applied or saved" is kept by this extension; "Colours in this document" reads the current document. Pulling adds colours to a saved palette and reports how many duplicates were skipped.</label>
+        </page>
+    </param>
+    <effect needs-live-preview="false">
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Crate"/>
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">swatch_kit.py</command>
+    </script>
+</inkscape-extension>

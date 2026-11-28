@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="720" height="420" viewBox="0 0 720 420">
+  <defs>
+    <linearGradient id="demoGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f6feb"/>
+      <stop offset="1" stop-color="#f2b134"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" x="0" y="0" width="720" height="420" fill="#f7f4ee"/>
+  <text id="title" x="40" y="64"
+        style="font-family: sans-serif; font-size: 28px; font-weight: 700; fill: #1b1b1b;">Swatch Kit demo</text>
+  <text id="subtitle" x="40" y="92"
+        style="font-family: sans-serif; font-size: 14px; fill: #5b5b5b;">Select the six squares, then try Extensions &gt; Crate.</text>
+  <g id="squares">
+    <rect id="square-1" x="40" y="130" width="96" height="96" rx="8" fill="#101820"/>
+    <rect id="square-2" x="152" y="130" width="96" height="96" rx="8" fill="#3b3b3b"/>
+    <rect id="square-3" x="264" y="130" width="96" height="96" rx="8" fill="#7a7a7a"/>
+    <rect id="square-4" x="376" y="130" width="96" height="96" rx="8" fill="#b5b5b5"/>
+    <rect id="square-5" x="488" y="130" width="96" height="96" rx="8" fill="#dedede"/>
+    <rect id="square-6" x="600" y="130" width="96" height="96" rx="8" fill="#ffffff" stroke="#101820" stroke-width="2"/>
+  </g>
+  <rect id="gradient-card" x="40" y="270" width="300" height="96" rx="8" fill="url(#demoGradient)"/>
+  <rect id="stroked-card" x="360" y="270" width="336" height="96" rx="8"
+        fill="#f7f4ee" stroke="#1f6feb" stroke-width="6"/>
+  <text id="footer" x="40" y="404"
+        style="font-family: sans-serif; font-size: 12px; fill: #777777;">Swatch Kit — save, generate and reapply colour palettes without leaving Inkscape.</text>
+</svg>

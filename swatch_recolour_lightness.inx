@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Recolour by Lightness</name>
+    <id>com.hermes.swatch_kit.recolour_lightness</id>
+    <param name="palette" type="string" gui-text="Palette (name or .gpl file; blank uses the last one)"></param>
+    <param name="target" type="optiongroup" appearance="combo" gui-text="Colour the">
+        <option value="fill">Fill</option>
+        <option value="stroke">Stroke</option>
+    </param>
+    <param name="linked" type="bool" gui-text="Create linked document swatches">false</param>
+    <label appearance="header">A ramp, not a shuffle</label>
+    <label>The objects and the palette are both sorted by perceived lightness (CIE L*), then paired. A light-to-dark set lands in order whatever the objects' original colours were.</label>
+    <effect needs-live-preview="false">
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Crate"/>
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">swatch_recolour_lightness.py</command>
+    </script>
+</inkscape-extension>

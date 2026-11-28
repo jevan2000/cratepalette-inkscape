@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Swap Fills and Strokes</name>
+    <id>com.hermes.swatch_kit.swap_fill_stroke</id>
+    <label appearance="header">Swap the paint, keep the colours</label>
+    <label>Every selected object's fill becomes its stroke and its stroke becomes its fill. Opacity values stay with their slot.</label>
+    <effect needs-live-preview="false">
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Crate"/>
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">swatch_swap_fill_stroke.py</command>
+    </script>
+</inkscape-extension>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Swatch Kit (live window)</name>
+    <id>com.hermes.swatch_kit.live_window</id>
+    <label appearance="header">Experimental live window</label>
+    <label>Opens a separate GTK window with clickable swatches, a real Generate button, a dynamic palette list and before/after previews. Changes are applied to the document when the window closes. The standard "Swatch Kit" dialog is the safe version; try both and decide which you prefer.</label>
+    <effect implements-custom-gui="true" needs-live-preview="false">
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Crate"/>
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">swatch_kit_gui.py</command>
+    </script>
+</inkscape-extension>
