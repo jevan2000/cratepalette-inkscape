@@ -6,6 +6,8 @@ palettes (so they appear in Inkscape's own swatch bar), generates harmonies with
 CrateNode's tested palette logic, and applies palettes back to objects with four
 presets.
 
+![The live Generate tab with locked swatches and a custom hex](screenshots/live-generate.png)
+
 There are **two front-ends**, sharing one core:
 
 | Front-end | Menu item | What it is |
@@ -39,6 +41,19 @@ If Inkscape is somewhere else:
 ```powershell
 .\install.ps1 -InkscapeRoot "D:\Apps\Inkscape"
 ```
+
+## Screenshots
+
+The **Generate** tab, with two locked swatches and a custom hex driving the base:
+
+![The live Generate tab](screenshots/live-generate.png)
+
+The **Swatches** tab, showing a saved palette and the linked-document-swatch load options:
+
+![The live Swatches tab](screenshots/live-swatches.png)
+
+These are rendered from the actual GTK widgets, not mockups. Regenerate them with
+`tools/capture_readme.py`.
 
 ## The standard dialog
 
@@ -139,6 +154,22 @@ would require a custom Inkscape build.
 4. **Replace One Colour** — replace one colour everywhere in the document,
    including gradient stops. This does not need a selection.
 
+## Examples
+
+![Four generated palettes](screenshots/palette-examples.png)
+
+| Palette | Options | Colours |
+|---|---|---|
+| [Teal Triadic](examples/teal-triadic.gpl) | seed 42 · triadic · teal · vivid | `#4fe9e0` `#c40ac7` `#e9f509` `#0c919c` `#f16fed` |
+| [Pastel Analogous](examples/pastel-analogous.gpl) | seed 3 · analogous · any · pastel | `#d7f2a8` `#f1edb8` `#8cf181` `#eaeecb` `#8ddd74` |
+| [Locked Blue](examples/locked-blue.gpl) | seed 5 · triadic · any · vivid · lock 1 `#1f6feb` | `#1f6feb` `#fc2f7a` `#acf56b` `#0e6adf` `#971546` |
+| [Jewel Complementary](examples/jewel-complementary.gpl) | seed 9 · complementary · warm · jewel | `#8e3d1e` `#0b7eb5` `#5c2313` `#0e3a41` `#d2480b` |
+
+The `.gpl` files are in [`examples/`](examples/README.md). The gallery is rendered
+by Inkscape from the extension's own `draw_strip`; `tools/make_examples.py`
+regenerates it. The Locked Blue row shows the lock feature: slot 1 stays
+`#1f6feb` and the other four are generated around it.
+
 ## Under the hood
 
 - `swatch_core/lab.py` — pure-Python sRGB ↔ CIELAB (D65), WCAG contrast, hex and
@@ -173,12 +204,12 @@ $env:PYTHONPATH = "M:\InkScape\share\inkscape\extensions"
 M:\InkScape\bin\python.exe -m unittest discover -s M:\creative-workspace\swatch-kit -p "test_*.py" -v
 ```
 
-The suite covers Lab values and round-trips, harmony geometry, style bounds
-(including the dark-yellow regression), determinism with a fixed expected
-palette, `.gpl` round-trips and malformed files, dedupe and shipped-name
-refusal, linked swatches, the sequential/lightness/swap/replace presets, recent
-ordering and pull, both front-ends' manifests, and real extension runs through
-`inkex.tester`.
+The **74-test** suite covers Lab values and round-trips, harmony geometry, style
+bounds (including the dark-yellow regression), determinism with a fixed expected
+palette, per-slot locks and custom-hex placement, `.gpl` round-trips and
+malformed files, dedupe and shipped-name refusal, linked swatches, the
+sequential/lightness/swap/replace presets, recent ordering and pull, both
+front-ends' manifests, and real extension runs through `inkex.tester`.
 
 ## Known limits
 
