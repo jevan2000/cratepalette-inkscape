@@ -73,6 +73,21 @@ def build_window():
     window.custom_hex.set_text("#1f6feb")
     window.locked[2] = window.generated[2]
     window.generate()
+    window.model.recents.add(
+        [
+            lab.from_hex("#3366cc"),
+            lab.from_hex("#f2b134"),
+            lab.from_hex("#e94f37"),
+            lab.from_hex("#44bba4"),
+            lab.from_hex("#8e44ad"),
+            lab.from_hex("#2c3e50"),
+        ],
+        "apply",
+    )
+    window.refresh_recent()
+    window.recent_harmonise.set_active(True)
+    window.recent_harmony.set_active_id("complementary")
+    window.preview_recent_harmony()
     return window
 
 
@@ -82,18 +97,26 @@ def main() -> int:
     outer = window.window.get_child()
     window.window.remove(outer)
     off = Gtk.OffscreenWindow()
-    off.set_default_size(1040, 760)
+    off.set_default_size(1040, 900)
     off.add(outer)
     off.show_all()
     for _ in range(40):
         Gtk.main_iteration_do(False)
 
-    for page, name in ((1, "live-generate.png"), (0, "live-swatches.png")):
+    for page, name in (
+        (1, "live-generate.png"),
+        (0, "live-swatches.png"),
+        (2, "live-recent.png"),
+    ):
         window.notebook.set_current_page(page)
         if page == 0:
             window.set_status(
                 "Saved palettes appear in Inkscape's Swatches dialog and the bottom "
                 "swatch bar after a restart."
+            )
+        elif page == 2:
+            window.set_status(
+                "Recent colours: before and after the harmonise preview."
             )
         window.notebook.queue_draw()
         off.queue_draw()

@@ -44,6 +44,8 @@ If Inkscape is somewhere else:
 
 ## Screenshots
 
+### Live window
+
 The **Generate** tab, with two locked swatches and a custom hex driving the base:
 
 ![The live Generate tab](screenshots/live-generate.png)
@@ -52,8 +54,40 @@ The **Swatches** tab, showing a saved palette and the linked-document-swatch loa
 
 ![The live Swatches tab](screenshots/live-swatches.png)
 
-These are rendered from the actual GTK widgets, not mockups. Regenerate them with
-`tools/capture_readme.py`.
+The **Recent** tab, with Swatch Kit's own list and the harmonise before/after preview:
+
+![The live Recent tab](screenshots/live-recent.png)
+
+These are rendered from the actual GTK widgets, not mockups.
+
+### Standard dialog
+
+The real standard dialog is drawn inside Inkscape's own process. These are
+**layout renders from `swatch_kit.inx`** — the same tabs, labels, fields,
+defaults and order — not screenshots of the running dialog.
+
+![The standard Swatches tab](screenshots/standard-swatches.png)
+
+![The standard Generate tab](screenshots/standard-generate.png)
+
+![The standard Recent tab](screenshots/standard-recent.png)
+
+### Preset dialogs
+
+The four preset dialogs, rendered from their `.inx` manifests:
+
+![The four preset dialogs](screenshots/preset-dialogs.png)
+
+### Inkscape integration
+
+The demo document after **Load** with linked document swatches. Editing a
+document swatch in Inkscape updates every square that uses it:
+
+![The demo document with linked document swatches](screenshots/linked-swatches.png)
+
+Regenerate the live-window images with `tools/capture_readme.py`, the standard
+and preset layouts with `tools/capture_manifests.py`, and the linked example
+with `tools/make_examples.py`.
 
 ## The standard dialog
 

@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 import inkex  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
+from swatch_core import apply as swatch_apply  # noqa: E402
 from swatch_core import document, generate as pg, lab, palettes  # noqa: E402
 
 EXAMPLES = [
@@ -103,6 +104,43 @@ def render_strip(colours, title: str, folder: Path, name: str) -> Path:
         stderr=subprocess.DEVNULL,
     )
     return png_path
+
+
+def render_page(svg, png_path: Path, dpi: int = 144) -> Path:
+    svg_path = png_path.with_suffix(".svg")
+    svg_path.write_text(inkex.etree.tostring(svg, encoding="unicode"), encoding="utf-8")
+    executable = inkscape_executable()
+    if not executable:
+        raise RuntimeError("Inkscape executable not found next to the Python interpreter")
+    subprocess.run(
+        [
+            executable,
+            str(svg_path),
+            "--export-type=png",
+            f"--export-filename={png_path}",
+            "--export-area-page",
+            f"--export-dpi={dpi}",
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    svg_path.unlink(missing_ok=True)
+    return png_path
+
+
+def build_linked_example() -> None:
+    """Render the demo document with linked document swatches applied."""
+    sample = HERE / "sample" / "swatch-demo.svg"
+    svg = inkex.load_svg(sample.read_bytes()).getroot()
+    elements = [
+        svg.getElementById(f"square-{index}") for index in range(1, 7)
+    ]
+    colours = pg.generate(42, "triadic", "teal", "vivid", 5)
+    swatch_apply.apply_sequential(svg, elements, colours, linked=True)
+    output = HERE / "screenshots" / "linked-swatches.png"
+    render_page(svg, output)
+    print(f"wrote {output}")
 
 
 def font(size: int):
@@ -192,6 +230,7 @@ def main() -> int:
             rows.append({**example, "hexes": pg.to_hex_list(colours)})
             print(f"{example['slug']}: {pg.to_hex_list(colours)}")
         build_gallery(images, HERE / "screenshots" / "palette-examples.png")
+    build_linked_example()
     write_examples_readme(rows)
     return 0
 
